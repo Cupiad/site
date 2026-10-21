@@ -28,6 +28,35 @@
 
 const PROJECTS = [
   {
+    id: "imac-display",
+    title: "iMac 27″ Display",
+    type: "machine",
+    year: 2026,
+    tags: ["LG LM270WQ1", "2560×1440", "eDP", "HDMI driver board"],
+    cover: "img/projects/imac-display/cover.jpg",
+    thumb: "img/projects/imac-display/thumb.jpg",
+    images: [
+      { src: "img/projects/imac-display/1.jpg", caption: "The first picture: a Raspberry Pi console" },
+      { src: "img/projects/imac-display/2.jpg", caption: "The back of the panel with its controller board and the eight driver films" },
+      { src: "img/projects/imac-display/3.jpg", caption: "The driver board with the eDP cable plugged in" },
+      { src: "img/projects/imac-display/4.jpg", caption: "The panel's eDP receiver and the 40-pin connector" },
+      { src: "img/projects/imac-display/5.jpg", caption: "The eDP cable, with its AUX pair wired the wrong way round" },
+    ],
+    description: `
+      <p>I turned the screen of a late 2013 iMac 27" into a standalone monitor.
+      The panel is an LG LM270WQ1 with 2560×1440 pixels, and an HDMI to eDP
+      driver board now runs it.</p>
+      <p>The driver board lay in a drawer for four years, because the backlight
+      came on but there was never a picture. With the panel's datasheet and a
+      multimeter I found the fault: the cable that came with the board had the
+      AUX wires swapped. On this panel the AUX pins are in the opposite order to
+      the video lanes. After I swapped the two wires in the plug, the picture
+      appeared.</p>
+      <p>One of the panel's eight driver chips has failed, so a stripe across
+      one eighth of the screen shows no picture. As a secondary / backup screen it should still be usable.</p>
+    `,
+  },
+  {
     id: "alibaba-as02mc04",
     title: "Alibaba AS02MC04",
     type: "software",
