@@ -28,6 +28,45 @@
 
 const PROJECTS = [
   {
+    id: "roborock-local-backend",
+    title: "Local Roborock Q10 S5+ Backend",
+    type: "software",
+    year: 2026,
+    tags: ["Python", "MQTT", "TLS", "Docker", "ARM", "Roborock"],
+    cover: "img/projects/roborock-local-backend/cover.svg",
+    description: `
+      <p>A self-hosted local backend that runs a Roborock Q10 S5+ vacuum
+      entirely on the home LAN without cloud servers, without opening the
+      device, and without modifying its stock firmware.</p>
+      <p>The Q10 uses Roborock's newer B01 protocol and LZ4-compressed map
+      packets, while the open-source mobile app
+      <a href="https://github.com/DonSidro/LocalRock" target="_blank" rel="noopener">LocalRock</a>
+      speaks the older V1 (1.0) codec and RRMap format. Rather than patching the
+      app or flashing the robot, I extended
+      <a href="https://github.com/python-roborock/local_roborock_server" target="_blank" rel="noopener">local_roborock_server</a>
+      with a full bidirectional B01 ↔ V1 bridge.</p>
+      <h3>What it does</h3>
+      <ul>
+        <li>Full local control via unmodified LocalRock: whole-home, room, zone,
+        spot and Pin &amp; Go cleaning, auto-empty dock control, Do Not Disturb,
+        off-peak charging, consumables, carpet settings, and local cron schedules</li>
+        <li>Real-time B01 → V1 RRMap translation: active map, multi-floor
+        switching, live robot tracking with stream keepalive, and cleaning
+        history map previews</li>
+        <li>Map &amp; room editing: quick mapping, No-Go zones, virtual walls,
+        room merge/split/rename/order, floor materials, and manual carpet areas</li>
+        <li>Automatic restore to Vacuum Only + MAX+ after cleaning (working
+        around a firmware quirk that resets back to Vac &amp; Mop on dock)</li>
+      </ul>
+      <h3>Deployment</h3>
+      <p>Packaged as a multi-arch Docker Compose stack running on my QNAP
+      TS-435XeU ARM NAS on its own static LAN IP. A companion container
+      automatically renews the app-facing Let's Encrypt wildcard certificate via
+      DNS-01 before expiry, and the server hot-reloads TLS listeners without
+      downtime.</p>
+    `,
+  },
+  {
     id: "imac-display",
     title: "iMac 27″ Display",
     type: "machine",
